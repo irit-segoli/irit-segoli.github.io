@@ -9,5 +9,6 @@ artists: ["יואב אפרתי"]
 invitation: "/images/exhibitions/1998-autobiography-yoav-efrati-invitation.jpg"
 catalogPdf: "/files/exhibitions/1998-autobiography-yoav-efrati-elbow.pdf"
 catalogTitle: "מרפק / Elbow"
+relatedArticles: ["1998-autobiography-yoav-efrati"]
 draft: false
 ---
