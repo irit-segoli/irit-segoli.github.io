@@ -1,2 +1,19 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Site accent: a muted, greyish purple. Use as bg-accent, text-accent, border-accent/30, bg-accent-soft… */
+@theme {
+	--color-accent: #6b5a7a;
+	--color-accent-dark: #574866;
+	--color-accent-soft: #f3eff6;
+}
+
+::selection {
+	background-color: var(--color-accent-soft);
+	color: var(--color-accent-dark);
+}
+
+/* Links inside long-form text */
+.prose {
+	--tw-prose-links: var(--color-accent);
+}

@@ -46,13 +46,13 @@ const dir = language === 'en' ? 'ltr' : 'rtl';
 		'group relative flex items-start gap-4 rounded-xl border p-4 transition-colors sm:p-5',
 		pending
 			? 'border-dashed border-stone-300 bg-transparent'
-			: 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-100/60',
+			: 'border-stone-200 bg-white hover:border-accent/40 hover:bg-accent-soft/60',
 	]}
 >
 	<span
 		class:list={[
 			'mt-0.5 h-14 w-14 shrink-0 overflow-hidden rounded-lg transition-colors',
-			thumbnail ? 'bg-stone-100' : pending ? 'bg-stone-100 text-stone-400' : 'bg-stone-100 text-stone-500 group-hover:bg-stone-900 group-hover:text-white',
+			thumbnail ? 'bg-stone-100' : pending ? 'bg-stone-100 text-stone-400' : 'bg-stone-100 text-stone-500 group-hover:bg-accent group-hover:text-white',
 		]}
 	>
 		{thumbnail ? (
@@ -112,7 +112,7 @@ const dir = language === 'en' ? 'ltr' : 'rtl';
 			</a>
 		)}
 		{publication && <p class="mt-1 text-sm leading-snug text-stone-500" dir="auto">{publication}</p>}
-		{quote && <blockquote class="mt-2 border-s-2 border-stone-300 ps-3 text-sm italic leading-snug text-stone-600">״{quote}״{quoteNote && <span class="not-italic text-stone-500"> ({quoteNote})</span>}</blockquote>}
+		{quote && <blockquote class="mt-2 border-s-2 border-accent/50 ps-3 text-sm italic leading-snug text-stone-600">״{quote}״{quoteNote && <span class="not-italic text-stone-500"> ({quoteNote})</span>}</blockquote>}
 		{pending && pendingNote && (
 			<p class="mt-1 text-sm italic leading-snug text-stone-400" dir="ltr" lang="en">{pendingNote}</p>
 		)}
@@ -127,7 +127,7 @@ const dir = language === 'en' ? 'ltr' : 'rtl';
 			<a
 				href={pdf}
 				download
-				class="relative z-10 mt-2 inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-stone-600 transition-colors hover:border-stone-900 hover:bg-stone-900 hover:text-white"
+				class="relative z-10 mt-2 inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-medium uppercase tracking-wide text-stone-600 transition-colors hover:border-accent hover:bg-accent hover:text-white"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"

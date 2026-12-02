@@ -7,15 +7,25 @@ const navLinks = [
 	{ href: '/more-articles', label: 'More Writings' },
 	{ href: '/press', label: 'Press' },
 ];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
-<header class="border-b border-stone-200">
+<header class="border-t-[3px] border-b border-t-accent border-b-stone-200">
 	<nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-5">
-		<a href="/" class="font-semibold tracking-tight text-stone-900">Irit Segoli</a>
+		<a href="/" class="font-semibold tracking-tight text-stone-900 transition-colors hover:text-accent">Irit Segoli</a>
 		<ul class="flex gap-6 text-sm text-stone-600">
 			{navLinks.map((link) => (
 				<li>
-					<a href={link.href} dir={link.dir} class="transition-colors hover:text-stone-900">{link.label}</a>
+					<a
+						href={link.href}
+						dir={link.dir}
+						aria-current={isActive(link.href) ? 'page' : undefined}
+						class:list={['transition-colors hover:text-accent', isActive(link.href) && 'font-medium text-accent']}
+					>
+						{link.label}
+					</a>
 				</li>
 			))}
 		</ul>

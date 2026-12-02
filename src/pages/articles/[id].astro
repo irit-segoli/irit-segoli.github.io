@@ -31,7 +31,7 @@ const dir = data.language === 'en' ? 'ltr' : 'rtl';
 ) : (
 	<BaseLayout title={data.title}>
 		<div class="mx-auto max-w-2xl px-6 py-16">
-			<a href="/articles" class="text-sm text-stone-500 transition-colors hover:text-stone-900">&larr; All articles</a>
+			<a href="/articles" class="text-sm text-stone-500 transition-colors hover:text-accent">&larr; All articles</a>
 			<div dir={dir} lang={data.language}>
 				<h1 class="mt-6 text-3xl font-semibold tracking-tight text-stone-900">{data.title}</h1>
 				<div class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-stone-500">
@@ -44,7 +44,7 @@ const dir = data.language === 'en' ? 'ltr' : 'rtl';
 				href={data.pdf ?? data.externalUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="mt-8 inline-block rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+				class="mt-8 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
 			>
 				{data.pdf ? 'Download PDF' : 'View external link'}
 			</a>
