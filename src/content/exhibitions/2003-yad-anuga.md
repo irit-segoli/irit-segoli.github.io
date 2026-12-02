@@ -9,6 +9,6 @@ artists: ["משה גרשוני"]
 tags: ["משה גרשוני", "אמנות קול"]
 pending: true
 installationImages: ["/images/exhibitions/2003-yad-anuga-installation.jpg"]
-relatedArticles: ["2003-yad-anuga"]
+relatedArticles: ["2003-yad-anuga", "1996-adom-sheli-hu-damcha"]
 draft: false
 ---
