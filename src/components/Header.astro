@@ -8,7 +8,12 @@ const navLinks = [
 	{ href: '/press', label: 'Press' },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Built pages are files (build.format: 'file'), so the path can be /press.html or /index.html
+const path =
+	Astro.url.pathname
+		.replace(/\.html$/, '')
+		.replace(/\/index$/, '')
+		.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 ---
 
