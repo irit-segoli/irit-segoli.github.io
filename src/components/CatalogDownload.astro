@@ -9,14 +9,16 @@ interface Props {
 	subtitle?: string;
 	// Shown in the small details line, e.g. "Hebrew"
 	language?: string;
+	// Preview image; defaults to /images/catalogs/<pdf name>.jpg
+	thumb?: string;
 }
 
-const { href, label, subtitle, language } = Astro.props;
+const { href, label, subtitle, language, thumb: thumbProp } = Astro.props;
 
 // First-page preview lives at /images/catalogs/<pdf name>.jpg (rendered from the PDF)
 const publicDir = path.join(process.cwd(), 'public');
 const name = path.basename(href, '.pdf');
-const thumb = `/images/catalogs/${name}.jpg`;
+const thumb = thumbProp ?? `/images/catalogs/${name}.jpg`;
 const hasThumb = fs.existsSync(path.join(publicDir, thumb));
 
 let size: string | undefined;

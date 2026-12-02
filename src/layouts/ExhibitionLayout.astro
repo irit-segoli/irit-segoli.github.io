@@ -45,7 +45,10 @@ const dir = language === 'en' ? 'ltr' : 'rtl';
 
 // Items written by others (press coverage, catalogs) vs. Irit's own texts
 const isPress = (a: CollectionEntry<'articles'>) => a.data.section === 'press' || a.data.section === 'related';
-const ownWritings = relatedArticles.filter((a) => !isPress(a));
+// Irit's texts written for this exhibition get a download card at the top, beside the catalog
+const isExhibitionText = (a: CollectionEntry<'articles'>) => a.data.type === 'curatorial-text' && !!a.data.pdf;
+const exhibitionTexts = relatedArticles.filter((a) => !isPress(a) && isExhibitionText(a));
+const ownWritings = relatedArticles.filter((a) => !isPress(a) && !isExhibitionText(a));
 const pressArticles = relatedArticles.filter(isPress);
 ---
 
@@ -65,7 +68,7 @@ const pressArticles = relatedArticles.filter(isPress);
 			<p class="mt-2 text-sm text-stone-500">Artists: {artists.join(', ')}</p>
 		)}
 
-		{(catalogPdf || catalogPdfEn) && (
+		{(catalogPdf || catalogPdfEn || exhibitionTexts.length > 0) && (
 			<div class="mt-8 grid gap-3 sm:grid-cols-2">
 				{catalogPdf && (
 					<CatalogDownload
@@ -83,6 +86,14 @@ const pressArticles = relatedArticles.filter(isPress);
 						language="English"
 					/>
 				)}
+				{exhibitionTexts.map((text) => (
+					<CatalogDownload
+						href={text.data.pdf!}
+						label="Exhibition text"
+						subtitle="by Irit Segoli"
+						thumb={text.data.thumbnail}
+					/>
+				))}
 			</div>
 		)}
 
