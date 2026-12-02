@@ -13,12 +13,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
 ---
 
 <header class="border-t-[3px] border-b border-t-accent border-b-stone-200">
-	{/* Phones: name on its own line, links wrap below it. md and up: one row. */}
+	{/* Phones: links only, wrapping, without the site name or the current page. md and up: name + all links in one row. */}
 	<nav class="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:py-5">
-		<a href="/" class="shrink-0 whitespace-nowrap font-semibold tracking-tight text-stone-900 transition-colors hover:text-accent">Irit Segoli</a>
+		<a href="/" class="hidden shrink-0 whitespace-nowrap font-semibold tracking-tight text-stone-900 transition-colors hover:text-accent md:block">Irit Segoli</a>
 		<ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600 md:flex-nowrap md:gap-6">
 			{navLinks.map((link) => (
-				<li>
+				<li class:list={[isActive(link.href) && 'hidden md:list-item']}>
 					<a
 						href={link.href}
 						dir={link.dir}
