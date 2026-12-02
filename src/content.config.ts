@@ -59,6 +59,8 @@ const exhibitions = defineCollection({
 			// Name shown on the download button, e.g. "Download catalog: מרפק / Elbow"
 			catalogTitle: z.string().optional(),
 			catalogPdfEn: z.string().optional(),
+			// Name shown on the English catalog's download button
+			catalogTitleEn: z.string().optional(),
 			installationImages: z.array(z.string()).default([]),
 			reviews: z
 				.array(

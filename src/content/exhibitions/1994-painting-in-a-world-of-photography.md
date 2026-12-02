@@ -9,6 +9,7 @@ artists: ["ארנון בן-דוד", "דגנית ברסט", "דייויד גוס"
 invitation: "/images/exhibitions/1994-painting-in-world-of-photography-cover-he.jpg"
 catalogPdf: "/files/exhibitions/1994-painting-in-a-world-of-photography.pdf"
 catalogPdfEn: "/files/exhibitions/1994-painting-in-a-world-of-photography-en.pdf"
+catalogTitleEn: "Painting in a World of Photography"
 tags: ["תערוכה קבוצתית", "ציור", "צילום", "ארט פוקוס"]
 draft: false
 ---

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ArticleListItem from '../components/ArticleListItem.astro';
+import CatalogDownload from '../components/CatalogDownload.astro';
 
 type Review = CollectionEntry<'exhibitions'>['data']['reviews'][number];
 
@@ -17,6 +18,7 @@ interface Props {
 	catalogPdf?: string;
 	catalogTitle?: string;
 	catalogPdfEn?: string;
+	catalogTitleEn?: string;
 	installationImages: string[];
 	reviews: Review[];
 	relatedArticles: CollectionEntry<'articles'>[];
@@ -34,6 +36,7 @@ const {
 	catalogPdf,
 	catalogTitle,
 	catalogPdfEn,
+	catalogTitleEn,
 	installationImages,
 	reviews,
 	relatedArticles,
@@ -63,28 +66,22 @@ const pressArticles = relatedArticles.filter(isPress);
 		)}
 
 		{(catalogPdf || catalogPdfEn) && (
-			<div class="mt-8 flex flex-wrap gap-3">
+			<div class="mt-8 grid gap-3 sm:grid-cols-2">
 				{catalogPdf && (
-					<a
+					<CatalogDownload
 						href={catalogPdf}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-block rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-					>
-						{catalogTitle ? (
-							<>Download catalog: <bdi>{catalogTitle}</bdi></>
-						) : catalogPdfEn ? 'Download catalog (Hebrew)' : 'Download catalog'}
-					</a>
+						label="Download catalog"
+						subtitle={catalogTitle ?? title}
+						language={catalogPdfEn ? 'Hebrew' : undefined}
+					/>
 				)}
 				{catalogPdfEn && (
-					<a
+					<CatalogDownload
 						href={catalogPdfEn}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-block rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-					>
-						Download catalog (English)
-					</a>
+						label="Download catalog"
+						subtitle={catalogTitleEn ?? catalogTitle ?? title}
+						language="English"
+					/>
 				)}
 			</div>
 		)}
