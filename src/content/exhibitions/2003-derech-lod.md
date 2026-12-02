@@ -16,6 +16,6 @@ reviews:
     issue: "גיליון 147"
     date: "אוקטובר 2003"
     found: false
-relatedArticles: ["2014-gam-haprofil-hu-agresia"]
+relatedArticles: ["2011-merkavot-leor-akiva", "2014-gam-haprofil-hu-agresia"]
 draft: false
 ---
